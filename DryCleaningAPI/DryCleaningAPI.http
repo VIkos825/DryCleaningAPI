@@ -1,0 +1,6 @@
+@DryCleaningAPI_HostAddress = http://localhost:5198
+
+GET {{DryCleaningAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
