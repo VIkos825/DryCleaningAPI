@@ -1,5 +1,8 @@
 
 using DryCleaningApi.Data;
+using DryCleaningAPI.Mapping;
+using DryCleaningAPI.Middleware;
+using DryCleaningAPI.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 
@@ -28,6 +31,10 @@ namespace DryCleaningAPI
             builder.Services.AddDbContext<ApplicationDbContext>(options => 
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            builder.Services.AddAutoMapper(typeof(MappingProfile));
+
             var app = builder.Build();
 
             if (app.Environment.IsDevelopment())
@@ -41,6 +48,8 @@ namespace DryCleaningAPI
             {
                 app.MapOpenApi();
             }
+
+            app.UseExceptionHandling();
 
             app.UseHttpsRedirection();
 
